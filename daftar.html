@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Daftar Mitra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{--org:#f7931e;--merah:#e8160c;--tinta:#3a1a0b;--krem:#fffaf3;--kartu:#fff;--garis:#ffd9a8;--lembut:#8a6a55;--netral:#fff1de;--ok:#17612a;--err:#a3170f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--krem:#2a120a;--tinta:#fff1e2;--kartu:#3b1c10;--garis:#6a3a1f;--lembut:#d9b79c;--netral:#4a2415;--ok:#8fe0a4;--err:#ffb4ad}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--krem);color:var(--tinta);font-family:"Fredoka",system-ui,-apple-system,sans-serif}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:480px;margin:0 auto;padding:12px 14px 48px}
+h1{font-size:1.4rem;margin:10px 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+a{color:var(--merah)}
+.top{background:var(--org);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.top b{flex:1;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font-size:.8rem;padding:4px 10px;border-radius:99px;background:#fff;color:#3a1a0b;font-weight:600}
+.card{background:var(--kartu);border:2px solid var(--garis);border-radius:20px;padding:14px;margin:12px 0}
+label{display:block;font-weight:600;margin:10px 0 3px;font-size:.95rem}
+input,select{font:inherit;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--garis);background:var(--kartu);color:var(--tinta)}
+button{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:14px;background:var(--merah);color:#fff;cursor:pointer;min-height:44px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+button.blok{width:100%;margin-top:12px}
+button.alt{background:var(--kartu);color:var(--tinta);border:2px solid var(--garis);box-shadow:none}
+button.kc{min-height:38px;padding:4px 12px;font-size:.9rem}
+button:disabled{opacity:.5}
+input:focus-visible,button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);background:var(--krem);z-index:4}
+.tabs button{flex:none;background:var(--kartu);color:var(--tinta);border:2px solid var(--garis);box-shadow:none;min-height:40px;padding:6px 14px}
+.tabs button.on{background:var(--merah);color:#fff;border-color:var(--merah)}
+.pin{font-size:3.2rem;font-weight:600;letter-spacing:.3em;text-align:center;color:var(--merah);margin:4px 0 4px .3em}
+.msg{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--netral);font-size:.95rem}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--garis)}
+.row:first-child{border-top:0}.row>div:first-child{min-width:0;overflow-wrap:anywhere}.row small{color:var(--lembut);display:block}
+.aks{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.pil{display:flex;flex-wrap:wrap;gap:6px}.pil button{box-shadow:none;background:var(--kartu);color:var(--tinta);border:2px solid var(--garis);min-height:38px;padding:4px 12px;font-size:.9rem}.pil button.on{background:var(--merah);color:#fff;border-color:var(--merah)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lembut{color:var(--lembut);font-size:.9rem;margin:4px 0}
+.dua{display:flex;gap:8px}.dua>*{flex:1}
+img.qr{display:block;margin:10px auto 0;border-radius:12px;background:#fff;padding:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Daftar jadi mitra</h1>
+<p class="lembut">Buat kartu stempel digital untuk usahamu. Pelanggan cukup membuka satu link, tanpa unduh aplikasi.</p>
+<div class="card" id="cCek" hidden><h2>Sudah mendaftar?</h2><p class="lembut">Cek status pesananmu.</p><button class="blok alt" id="bCek">Cek status pesanan</button></div>
+<form class="card" id="fDaftar" autocomplete="off">
+ <label for="dN">Nama usaha</label><input id="dN" maxlength="40" required minlength="3">
+ <label for="dW">Nomor WhatsApp</label><input id="dW" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" required>
+ <label for="dU">Username untuk masuk</label><input id="dU" maxlength="30" autocapitalize="none" placeholder="huruf kecil dan angka, minimal 4" required>
+ <label for="dP">Password (minimal 10 karakter)</label><input id="dP" type="password" minlength="10" autocomplete="new-password" required>
+ <label>Pilih paket langganan</label><div class="pil" id="pPaket"><span class="lembut">Memuat paket...</span></div>
+ <button class="blok" id="bDaftar" type="submit">Daftar</button><div id="mD" class="msg" hidden></div>
+</form>
+<div class="card" id="cBayar" hidden>
+ <h2>Selesaikan pembayaran</h2>
+ <div class="pin" id="bTotal" style="font-size:2.2rem;letter-spacing:0;margin-left:0"></div>
+ <p class="lembut">Bayar tepat sesuai angka di atas. Tiga angka terakhir adalah kode unik supaya pembayaranmu mudah dikenali.</p>
+ <p id="bPen"></p><p id="bInfo"></p>
+ <div id="bLapor"><label for="bBukti">Sudah bayar? Tulis nama pengirim dan jam transfer</label><input id="bBukti" maxlength="120"><label for="bFoto">Foto bukti transfer (opsional, boleh dikosongkan)</label><input id="bFoto" type="file" accept="image/*"><button class="blok" id="bKirim">Saya sudah bayar</button></div>
+ <button class="blok alt" id="bStatus">Cek status pesanan</button><div id="mB" class="msg" hidden></div>
+ <p class="lembut" id="bKartu"></p><a id="bWaAdm" hidden target="_blank" rel="noopener">Chat admin lewat WhatsApp</a>
+</div>
+<p class="lembut" style="text-align:center">Sudah punya akun? <a href="mitra.html">Masuk ke panel mitra</a></p>
+</main>
+<script>
+var API="https://script.google.com/macros/s/AKfycbxQQXMpd7SZL02zwc9rdZENFxmQMt97sfj7vuyQ06lPE_TolNT5gcx2FZqKM5nK8O2QTA/exec",$=function(i){return document.getElementById(i)},TK=sessionStorage.getItem('sdi_tk')||'';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
+function pesan(id,t,j){var e=$(id);if(!e)return;e.textContent=t||'';e.className='msg '+(j||'');e.hidden=!t}
+function kirim(q){q.token=TK;return fetch(API,{method:'POST',body:JSON.stringify(q)}).then(function(r){return r.json()}).catch(function(){return{ok:false,pesan:'Koneksi bermasalah. Periksa internet lalu coba lagi.'}}).then(function(r){if(r&&r.habis){keluarLokal('Sesi habis. Masuk lagi ya.')}return r})}
+function sibuk(b,y){b.disabled=y}
+
+var PID='';try{PID=localStorage.getItem('sdi_pesanan')||''}catch(e){}
+var SLUG='';try{SLUG=localStorage.getItem('sdi_pesanan_slug')||''}catch(e){}
+function keluarLokal(){}
+if(PID)$('cCek').hidden=false;
+function tampilBayar(r){$('cBayar').hidden=false;$('bTotal').textContent=rp(r.total);$('bPen').textContent=(r.paket?'Paket '+r.paket+'. ':'')+'Penerima: '+(r.penerima||'-');$('bInfo').textContent=r.info_bayar||'';if(r.wa_admin){$('bWaAdm').href='https://wa.me/'+r.wa_admin;$('bWaAdm').hidden=false}
+ if(SLUG)$('bKartu').textContent='Link kartu pelangganmu nanti: '+location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/,'')+'kartu.html?m='+SLUG}
+var PKT='';
+function muatPaket(){var h=$('pPaket');kirim({aksi:'paket_list'}).then(function(r){h.textContent='';if(!r.ok||!r.paket||!r.paket.length){var m=el('button','','Muat ulang paket');m.type='button';m.onclick=muatPaket;h.appendChild(el('span','lembut','Paket belum bisa dimuat. '));h.appendChild(m);return}r.paket.forEach(function(p){var b=el('button','',p.nama+' \u2022 '+rp(p.harga));b.type='button';b.onclick=function(){PKT=p.id;Array.prototype.forEach.call(h.querySelectorAll('button'),function(x){x.className=x===b?'on':''})};h.appendChild(b)})})}
+muatPaket();
+$('fDaftar').onsubmit=function(e){e.preventDefault();if(!PKT)return pesan('mD','Pilih paket langganan dulu.','err');var b=$('bDaftar');sibuk(b,1);
+ kirim({aksi:'daftar_mitra',paket:PKT,nama:$('dN').value,wa:$('dW').value,username:$('dU').value,password:$('dP').value}).then(function(r){sibuk(b,0);if(!r.ok)return pesan('mD',r.pesan||'Gagal mendaftar.','err');PID=r.pesanan_id;SLUG=r.slug;try{localStorage.setItem('sdi_pesanan',PID);localStorage.setItem('sdi_pesanan_slug',SLUG);localStorage.setItem('sdi_bayar',JSON.stringify({paket:r.paket,total:r.total,penerima:r.penerima,info_bayar:r.info_bayar,wa_admin:r.wa_admin}))}catch(x){}
+  $('dP').value='';$('fDaftar').hidden=true;$('cCek').hidden=true;pesan('mD','');tampilBayar(r);window.scrollTo(0,0)})};
+function status(){var b=$('bStatus');sibuk(b,1);kirim({aksi:'cek_pesanan',pesanan_id:PID}).then(function(r){sibuk(b,0);if(!r.ok)return pesan('mB',r.pesan||'Gagal.','err');
+ if(r.status=='lunas'){$('bLapor').hidden=true;pesan('mB','Pembayaran dikonfirmasi. Akunmu aktif! Silakan masuk di halaman panel mitra.','ok');var a=el('a','','Masuk ke panel mitra');a.href='mitra.html';$('mB').appendChild(document.createElement('br'));$('mB').appendChild(a)}
+ else if(r.bayar=='menunggu_verifikasi')pesan('mB','Laporan pembayaran diterima. Admin sedang memeriksa, mohon tunggu.','ok');
+ else if(r.bayar=='ditolak')pesan('mB','Laporan ditolak. Periksa pembayaranmu lalu laporkan lagi.','err');
+ else pesan('mB','Belum ada pembayaran yang tercatat.','')})}
+$('bStatus').onclick=status;
+$('bCek').onclick=function(){$('fDaftar').hidden=true;$('cCek').hidden=true;kirim({aksi:'cek_pesanan',pesanan_id:PID}).then(function(r){if(!r.ok){PID='';try{localStorage.removeItem('sdi_pesanan')}catch(e){}$('fDaftar').hidden=false;return pesan('mD',r.pesan||'Pesanan tidak ditemukan.','err')}var by={};try{by=JSON.parse(localStorage.getItem('sdi_bayar')||'{}')}catch(x){}by.total=r.total;if(!by.info_bayar)by.info_bayar='Lihat petunjuk pembayaran saat kamu mendaftar, atau hubungi admin.';tampilBayar(by);status()})};
+function fotoBukti(file,cb){var im=new Image(),fr=new FileReader();fr.onload=function(){im.onload=function(){var hasil='';[[1280,.72],[1000,.65],[800,.6],[640,.5]].some(function(c){var k=Math.min(1,c[0]/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);var d=cv.toDataURL('image/jpeg',c[1]);if(d.indexOf('data:image/jpeg')==0&&d.length<400000){hasil=d.split(',')[1];return true}});cb(hasil)};im.onerror=function(){cb('')};im.src=fr.result};fr.onerror=function(){cb('')};fr.readAsDataURL(file)}
+$('bKirim').onclick=function(){var b=this;sibuk(b,1);var lapor=function(foto){var q={aksi:'lapor_bayar',pesanan_id:PID,bukti:$('bBukti').value};if(foto)q.foto=foto;kirim(q).then(function(r){sibuk(b,0);pesan('mB',r.pesan||(r.ok?'Terima kasih.':'Gagal.'),r.ok?'ok':'err')})};var f=$('bFoto').files[0];if(!f)return lapor('');fotoBukti(f,function(x){if(!x){sibuk(b,0);return pesan('mB','Foto tidak bisa dipakai. Coba foto lain, atau kirim tanpa foto.','err')}lapor(x)})};
+
+</script>
+</body>
+</html>
